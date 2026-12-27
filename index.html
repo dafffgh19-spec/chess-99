@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#14201e">
+    <meta name="description" content="Gambit — aplikasi catur dua pemain yang berjalan langsung di browser.">
+    <title>Gambit — Catur dua pemain</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Gambit, beranda">
+          <span class="brand-mark" aria-hidden="true">♞</span>
+          <span>Gambit<span class="brand-period">.</span></span>
+        </a>
+        <div class="header-actions">
+          <span class="local-badge"><span class="local-dot"></span>Permainan lokal</span>
+          <button class="icon-button" id="flip-button" type="button" aria-label="Balik papan" title="Balik papan">
+            <span aria-hidden="true">⇄</span>
+            <span class="button-label">Balik papan</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="game-layout">
+        <section class="board-section" aria-labelledby="page-title">
+          <div class="board-heading">
+            <div>
+              <p class="eyebrow">PERMAINAN KLASIK, FOKUS PENUH</p>
+              <h1 id="page-title">Langkah berikutnya.</h1>
+            </div>
+            <div class="turn-badge white" id="turn-badge">
+              <span class="turn-dot"></span>
+              <span id="turn-label">Putih</span>
+            </div>
+          </div>
+          <div class="board-frame">
+            <div class="board" id="board" role="grid" aria-label="Papan catur"></div>
+          </div>
+          <div class="board-caption">
+            <span id="last-move">Putih mulai lebih dulu</span>
+            <span class="caption-hint">Klik bidak, lalu pilih tujuan</span>
+          </div>
+        </section>
+
+        <aside class="sidebar" aria-label="Informasi permainan">
+          <section class="panel status-panel">
+            <div class="panel-kicker">
+              <span class="status-light" id="status-light"></span>
+              <span id="status-kicker">GILIRAN PUTIH</span>
+            </div>
+            <h2 id="game-status" aria-live="polite">Silakan bergerak</h2>
+            <p id="status-description">Pilih bidak putih untuk melihat gerakan yang tersedia.</p>
+            <div class="status-rule"></div>
+            <div class="game-meta">
+              <span>Mode</span>
+              <strong>Dua pemain</strong>
+            </div>
+            <div class="game-meta">
+              <span>Papan</span>
+              <strong>Lokal</strong>
+            </div>
+          </section>
+
+          <section class="panel moves-panel">
+            <div class="panel-heading">
+              <h2>Riwayat gerakan</h2>
+              <span class="move-count" id="move-count">0</span>
+            </div>
+            <ol class="move-list" id="move-list">
+              <li class="empty-state">Belum ada gerakan</li>
+            </ol>
+          </section>
+
+          <section class="panel actions-panel" aria-label="Tindakan permainan">
+            <button class="action-button secondary" id="undo-button" type="button" disabled>
+              <span aria-hidden="true">↶</span> Undo gerakan
+            </button>
+            <button class="action-button primary" id="reset-button" type="button">
+              <span aria-hidden="true">↻</span> Reset permainan
+            </button>
+          </section>
+
+          <details class="how-to">
+            <summary>Cara main <span aria-hidden="true">+</span></summary>
+            <div class="how-to-content">
+              <p>Putih bergerak lebih dulu. Klik bidak berwarna sesuai giliran, lalu klik petak bertanda.</p>
+              <p>Aplikasi menangani skak, skakmat, rok, en passant, dan promosi bidak.</p>
+            </div>
+          </details>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <span>Gambit.</span>
+        <span>Buat langkah. Jaga rajamu.</span>
+      </footer>
+    </div>
+
+    <dialog class="promotion-dialog" id="promotion-dialog" aria-labelledby="promotion-title">
+      <div class="promotion-content">
+        <p class="eyebrow">PROMOSI BIDAK</p>
+        <h2 id="promotion-title">Pilih bidak baru</h2>
+        <p>Bidakmu mencapai baris terakhir. Pilih peran barunya.</p>
+        <div class="promotion-options">
+          <button type="button" data-promotion="q"><span aria-hidden="true">♕</span>Menteri</button>
+          <button type="button" data-promotion="r"><span aria-hidden="true">♖</span>Rok</button>
+          <button type="button" data-promotion="b"><span aria-hidden="true">♗</span>Gajah</button>
+          <button type="button" data-promotion="n"><span aria-hidden="true">♘</span>Kuda</button>
+        </div>
+        <button class="text-button" id="promotion-cancel" type="button">Batal</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
